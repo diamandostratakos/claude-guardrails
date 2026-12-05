@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|mcp__.*[Gg]mail.*__(send_message|send_email|send_draft|forward|forward_message|reply|reply_message|reply_all)|mcp__.*[Dd]rive.*__(share_file|trash_file)|mcp__claude-in-chrome__(computer|browser_batch|navigate|javascript_tool)|mcp__Claude_Browser__(navigate|browser_batch|preview_start|javascript_tool|tabs_create))$",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 /FULL/PATH/TO/claude-guardrails/guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

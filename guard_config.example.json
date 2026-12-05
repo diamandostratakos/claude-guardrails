@@ -1,0 +1,13 @@
+{
+  "owner": "Sam",
+  "own_emails": ["sam@example.com"],
+  "own_email_domains": ["samsbusiness.com"],
+  "own_hosts": ["samsbusiness.com", "api.vercel.com"],
+  "own_host_suffixes": [".samsbusiness.com"],
+  "chrome_ok_hosts": ["claude.ai"],
+  "extra_blocked_hosts": [],
+  "allow_npx": ["vercel"],
+  "email_tool_markers": ["gmail"],
+  "drive_tool_markers": ["drive"],
+  "log": "~/.claude/guard.log"
+}
