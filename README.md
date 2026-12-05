@@ -44,7 +44,7 @@ You need Claude Code (the desktop app or the terminal) and Python 3.
 4. Run the tests: `python3 tests/run_tests.py`. You should see `38 of 38 passed`.
 5. Try it for real. In a session you're in, ask Claude to email a made-up address. You should get a permission prompt that says "Email to someone other than" and your name.
 
-One thing to check: some connectors give their tools a code for a name where you'd expect "gmail" or "drive". If your email or Drive tools look like that in a permission prompt, add the first eight characters of the code to `email_tool_markers` or `drive_tool_markers` in your config, and to the matcher in your settings.
+One thing to check: some connectors give their tools a code for a name where you'd expect "gmail" or "drive". If your email or Drive tools look like that in a permission prompt, add the first eight characters of the code to `email_tool_markers` or `drive_tool_markers` in your config, and to the matcher in your settings. In the matcher in your settings, change `[Gg]mail` to `([Gg]mail|yourcode)`, and do the same for `[Dd]rive`.
 
 ## How it knows nobody's watching
 
@@ -55,6 +55,16 @@ If you run Claude from cron or with `claude -p`, set `CLAUDE_GUARD_UNATTENDED=1`
 ## What it doesn't do
 
 It matches patterns, so it catches the common ways a run goes wrong and it won't catch every way. Keep Claude's own permission settings tight as well.
+
+What I know it misses:
+
+1. Email sent some other way. It watches your email connector. A run that sends mail through the Mac's Mail app or a script goes around it.
+2. A script saved to a file. It reads the command, and it can't read the file the command runs. If Claude writes a script that uploads something and then runs it, all the guard sees is "run this file."
+3. Commands in disguise. A command that's been scrambled into code and unscrambled as it runs doesn't look like anything to the guard.
+4. Claude's built-in browser. Bank and payment pages are blocked there, but clicking and typing aren't held the way they are in your real Chrome.
+5. Banks it's never heard of. If your bank isn't on the list and doesn't have "bank" in its web address, it isn't blocked until you add it.
+
+When the guard misses something, it doesn't approve it. It steps aside and Claude's own permission settings decide, which is why those need to stay tight.
 
 The bank and payment list is a starting list, mostly US. Add your own.
 
